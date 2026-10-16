@@ -10,14 +10,15 @@ DEFAULT_ITEM_LABELS = {
 	"item_name": [
 		"Service Type", "نوع الخدمة", "Description", "الوصف", "Item", "الصنف",
 		"Name of Goods or Services", "Goods or Services", "Item Name", "Product Name", "Product",
-		"اسم السلعة", "السلعة", "السلع والخدمات",
+		"اسم السلعة", "السلعة", "السلع والخدمات", "Subscription", "نوع الاشتراك",
 	],
 	"qty": ["Quantity", "Qty", "العدد", "الكمية", "الكميه"],
 	"rate": ["Price", "Rate", "Unit Price", "السعر", "سعر الوحدة"],
-	"amount": ["Taxable Amount", "Amount", "المبلغ الخاضع للضريبة", "المبلغ الخاضع", "المبلغ"],
-	"_subscription": ["Subscription", "نوع الاشتراك"],
+	"amount": [
+		"Taxable Amount", "Amount", "المبلغ الخاضع للضريبة", "المبلغ الخاضع", "المبلغ",
+		"Total (SAR)", "Total", "الإجمالي", "الاجمالي",
+	],
 	"_vat": ["VAT", "الضريبة", "ضريبة"],
-	"_total": ["Total (SAR)", "Total", "الإجمالي", "الاجمالي"],
 }
 NUMERIC_FIELDS = {"qty", "rate", "amount"}
 OCR_TABLE_SCALE = 2

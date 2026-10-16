@@ -35,6 +35,18 @@ class TextLayerItemsTest(unittest.TestCase):
 	def test_no_table_no_rows(self):
 		self.assertEqual(self._rows(["Invoice No: INV-1", "Grand Total 1,150.00"]), [])
 
+	def test_subscription_invoice_header_wording(self):
+		# A "Consolidated Tax & Subscription Invoice" template names its item column
+		# "Subscription" and its amount column "Total (SAR)" instead of the usual
+		# "Service Type" / "Taxable Amount". Regression for a bug where those two headers
+		# were recognised only as decoy anchors, never as real item_name/amount labels, so
+		# every row was dropped for having no item name.
+		rows = self._rows([
+			"Subscription            Quantity          Price          Total (SAR)",
+			"Site tracking                2            15.60            31.20",
+		])
+		self.assertEqual(rows, [{"item_name": "Site tracking", "qty": "2", "rate": "15.60", "amount": "31.20"}])
+
 	def test_clean_rows_requires_name_and_quantity_or_amount(self):
 		rows = [
 			{"item_name": "Chair", "qty": "2", "rate": "5.00", "amount": ""},

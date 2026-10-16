@@ -241,6 +241,17 @@ def image_to_pdf(content: bytes) -> bytes:
 	return buffer.getvalue()
 
 
+def _ai_ocr_settings() -> tuple[str, str] | None:
+	settings = frappe.get_single("Zero Touch Settings")
+	if not settings.get("ai_enabled"):
+		return None
+	url = settings.get("ai_ocr_url")
+	model = settings.get("ai_ocr_model")
+	if not url or not model:
+		return None
+	return url, model
+
+
 def _read_pages(content: bytes, max_pages: int) -> tuple[list[PageText], str]:
 	pages = read_pdf_text(content, max_pages=max_pages)
 	if sum(len(p.text.strip()) for p in pages) >= MIN_TEXT_CHARS:
@@ -249,9 +260,17 @@ def _read_pages(content: bytes, max_pages: int) -> tuple[list[PageText], str]:
 		raise _NoText(
 			"No readable text was found, and OCR is not installed on this server. Install Tesseract, then retry."
 		)
+	ai_ocr = _ai_ocr_settings()
 	recognised = []
 	for page in pages:
-		text = recognize_png(render_page_for_ocr(content, page.page_no))
+		png = render_page_for_ocr(content, page.page_no)
+		text = recognize_png(png)
+		if ai_ocr:
+			from zero_touch.extraction.ai_ocr import recognize_png_ai
+
+			ai_text = recognize_png_ai(png, *ai_ocr)
+			if ai_text and len(ai_text.strip()) >= len(text.strip()) * 0.5:
+				text = ai_text
 		recognised.append(PageText(page.page_no, page.width, page.height, text))
 	if sum(len(p.text.strip()) for p in recognised) < MIN_TEXT_CHARS:
 		raise _NoText("OCR could not read any text from this document.")

@@ -15,6 +15,9 @@
   "max_attempts",
   "retry_base_seconds",
   "retry_max_seconds",
+  "section_ai_ocr",
+  "ai_ocr_url",
+  "ai_ocr_model",
   "section_retention",
   "retention_days_originals"
  ],
@@ -34,7 +37,7 @@
   },
   {
    "default": "0",
-   "description": "AI is off until an administrator enables it and configures an LLM provider. Not used in this release.",
+   "description": "Uses a local Ollama vision model to re-read each OCR page, correcting Tesseract's raw text before field matching. Tesseract still does page layout and table positions.",
    "fieldname": "ai_enabled",
    "fieldtype": "Check",
    "label": "Enable AI Extraction"
@@ -92,6 +95,25 @@
    "fieldname": "retry_max_seconds",
    "fieldtype": "Int",
    "label": "Retry Maximum Delay (seconds)"
+  },
+  {
+   "fieldname": "section_ai_ocr",
+   "fieldtype": "Section Break",
+   "label": "AI OCR"
+  },
+  {
+   "default": "http://localhost:11434",
+   "depends_on": "ai_enabled",
+   "fieldname": "ai_ocr_url",
+   "fieldtype": "Data",
+   "label": "Ollama URL"
+  },
+  {
+   "default": "qwen3-vl:8b",
+   "depends_on": "ai_enabled",
+   "fieldname": "ai_ocr_model",
+   "fieldtype": "Data",
+   "label": "Ollama Vision Model"
   },
   {
    "fieldname": "section_retention",
