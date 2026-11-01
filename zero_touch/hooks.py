@@ -258,6 +258,7 @@ app_license = "mit"
 # ----------
 before_install = "zero_touch.install.before_install"
 after_install = "zero_touch.install.after_install"
+after_migrate = ["zero_touch.guide_content.sync_guide"]
 
 doctype_js = {"Document Intake": "public/js/document_intake.js"}
 doctype_list_js = {"Document Intake": "public/js/document_intake_list.js"}

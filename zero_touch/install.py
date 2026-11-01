@@ -54,6 +54,9 @@ def after_install():
 	ensure_settings_defaults()
 	ensure_default_document_types()
 	ensure_custom_fields()
+	from zero_touch.guide_content import sync_guide
+
+	sync_guide()
 
 
 CUSTOM_FIELD_DOCTYPES = ("Sales Invoice", "Purchase Invoice")
