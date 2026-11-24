@@ -1,0 +1,35 @@
+{
+ "doctype": "Page",
+ "name": "zt-guide",
+ "page_name": "zt-guide",
+ "title": "User Guide",
+ "module": "Zero Touch",
+ "standard": "Yes",
+ "creation": "2026-12-10 17:00:00",
+ "modified": "2026-12-10 17:00:00",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "roles": [
+  {
+   "role": "Zero Touch Uploader"
+  },
+  {
+   "role": "Zero Touch Reviewer"
+  },
+  {
+   "role": "Zero Touch Creator"
+  },
+  {
+   "role": "Zero Touch Approver"
+  },
+  {
+   "role": "Zero Touch Manager"
+  },
+  {
+   "role": "Zero Touch Admin"
+  },
+  {
+   "role": "System Manager"
+  }
+ ]
+}

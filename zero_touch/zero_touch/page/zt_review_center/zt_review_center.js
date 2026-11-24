@@ -5,7 +5,7 @@ frappe.pages["zt-review-center"].on_page_load = function (wrapper) {
 		single_column: true,
 	});
 	const center = new ReviewCenter(page);
-	$(wrapper).bind("show", () => center.load(zt_intake_from_route()));
+	$(wrapper).bind("show", () => zt_show_route(center));
 };
 
 const ZT_STYLE = `
@@ -45,11 +45,19 @@ const ZT_STYLE = `
 .zt-link { color: #4338ca; font-weight: 600; }
 </style>`;
 
-function zt_intake_from_route() {
-	const fromUrl = frappe.utils.get_url_arg("intake");
-	const fromRoute = frappe.route_options && frappe.route_options.intake;
+// The open document lives in the path (/app/zt-review-center/<intake>) so a refresh keeps it.
+function zt_show_route(center) {
+	const fromPath = frappe.get_route()[1];
+	// Links elsewhere pass ?intake= or route_options; move that into the path.
+	const passed =
+		frappe.utils.get_url_arg("intake") || (frappe.route_options && frappe.route_options.intake);
 	frappe.route_options = null;
-	return fromUrl || fromRoute || null;
+	if (!fromPath && passed) {
+		frappe.route_flags.replace_route = true;
+		frappe.set_route("zt-review-center", passed);
+		return;
+	}
+	center.load(fromPath || null);
 }
 
 const ZT_STATUS_CLASS = {
@@ -126,7 +134,7 @@ function open_upload(center) {
 						message: result.status === "Duplicate" ? __("This document was already uploaded.") : __("Uploaded. Reading the document now."),
 						indicator: result.status === "Duplicate" ? "orange" : "green",
 					});
-					frappe.set_route("zt-review-center", { intake: result.name });
+					frappe.set_route("zt-review-center", result.name);
 				})
 				.catch((error) => {
 					dialog.enable_primary_action();
@@ -152,7 +160,7 @@ class ReviewCenter {
 		});
 		this.body.on("click", ".zt-open", (event) => {
 			event.preventDefault();
-			this.load($(event.currentTarget).data("intake"));
+			frappe.set_route("zt-review-center", String($(event.currentTarget).data("intake")));
 		});
 	}
 
@@ -253,7 +261,7 @@ class ReviewCenter {
 		field.$input.on("change", () => {
 			const value = field.get_value();
 			if (value) {
-				frappe.set_route("zt-review-center", { intake: value });
+				frappe.set_route("zt-review-center", value);
 			}
 		});
 		frappe.call({

@@ -1,0 +1,25 @@
+@font-face { font-family: "Zero Cairo"; src: url("/assets/zero_touch/fonts/Cairo.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
+/* ZERO look: navy ink, gold, electric blue, solid depth. No gradients or soft glows. */
+body .zt-review { --z-ink: #172033; --z-night: #10203a; --z-gold: #ffb81c; --z-amber: #e8890c; --z-volt: #12aee0; --z-link: #0b6f99; --z-paper: #f4f6fa; --z-card: #ffffff; --z-line: #172033; --z-soft: #d9dee8; --z-muted: #566078; font-family: "Zero Cairo", "Segoe UI", Tahoma, sans-serif; }
+body .zt-review :is(h1, h2, h3, h4, h5, button, input, select, textarea, summary) { font-family: inherit; letter-spacing: 0; text-transform: none; }
+[data-theme="dark"] body .zt-review { --z-card: #1b2438; --z-line: #5b6784; --z-soft: #333e58; --z-ink: #f2f4f8; --z-paper: #151c2c; --z-muted: #a7b0c4; --z-link: #6fd0ef; }
+body .zt-review { color: var(--z-ink); }
+body .zt-review .zt-card { background: var(--z-card); border: 2px solid var(--z-line); border-radius: 10px; box-shadow: none; }
+body .zt-review .zt-card h4 { color: var(--z-ink); font-weight: 800; }
+body .zt-review .zt-card.zt-hero { background: #10203a; border-color: #172033; box-shadow: 0 6px 0 #ffb81c, 0 8px 0 #172033; color: #fff; }
+body .zt-review .zt-hero :is(.zt-hero-title, .zt-meta, h4) { color: #fff; }
+body .zt-review .zt-hero .zt-link { color: #6fd0ef; }
+body .zt-review .zt-pill, body .zt-review .zt-badge { border-radius: 6px; }
+body .zt-review .zt-pill-review { background: #ffb81c; color: #172033; }
+body .zt-review .zt-pill-created { background: #12aee0; color: #172033; }
+body .zt-review .zt-table th { background: var(--z-paper); color: var(--z-ink); border-bottom: 2px solid var(--z-line); }
+body .zt-review .zt-card.zt-missing { border-inline-start: 10px solid #d64545; }
+body .zt-review .zt-link { color: var(--z-link); }
+body .zt-review .btn-primary { background: var(--z-gold); color: #172033; border: 2px solid #172033; border-radius: 8px; box-shadow: 0 3px 0 #172033; font-weight: 700; transition: transform .08s, box-shadow .08s; }
+body .zt-review .btn-primary:hover { background: #ffc94d; color: #172033; }
+body .zt-review .btn-primary:active { transform: translateY(3px); box-shadow: 0 0 0 #172033; }
+body .zt-review .btn-primary:disabled { opacity: .55; }
+body .zt-review :not(i):not(code):not(pre):not(svg) { font-family: "Zero Cairo", "Segoe UI", Tahoma, sans-serif; }
+
+/* Brand signature: ZeroZoom by HazemSharaf. */
+body .zt-review .zt-card.zt-hero::before { content: ""; content: "" / "ZeroZoom by HazemSharaf"; display: block; width: 240px; max-width: 100%; height: 34px; background: url("/assets/zero_touch/images/brand-light.png?v=3") left center / contain no-repeat; margin-bottom: 8px; }
