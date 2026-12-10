@@ -1,25 +1,20 @@
 @font-face { font-family: "Zero Cairo"; src: url("/assets/zero_touch/fonts/Cairo.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
-/* ZERO look: navy ink, gold, electric blue, solid depth. No gradients or soft glows. */
-body .zt-scan-root { --z-ink: #172033; --z-night: #10203a; --z-gold: #ffb81c; --z-amber: #e8890c; --z-volt: #12aee0; --z-link: #0b6f99; --z-paper: #f4f6fa; --z-card: #ffffff; --z-line: #172033; --z-soft: #d9dee8; --z-muted: #566078; font-family: "Zero Cairo", "Segoe UI", Tahoma, sans-serif; }
-body .zt-scan-root :is(h1, h2, h3, h4, h5, button, input, select, textarea, summary) { font-family: inherit; letter-spacing: 0; text-transform: none; }
-[data-theme="dark"] body .zt-scan-root { --z-card: #1b2438; --z-line: #5b6784; --z-soft: #333e58; --z-ink: #f2f4f8; --z-paper: #151c2c; --z-muted: #a7b0c4; --z-link: #6fd0ef; }
-body .zt-scan-root { --zt-ink: var(--z-ink); }
-body .zt-scan-root .zt-hero { position: relative; background: var(--z-night); color: #fff; border: 2px solid var(--z-ink); border-radius: 12px; box-shadow: 0 6px 0 var(--z-gold), 0 8px 0 var(--z-ink); }
-body .zt-scan-root .zt-hero :is(h1, h2, h3) { color: #fff; font-weight: 800; }
-body .zt-scan-root .zt-hero :is(h1, h2, h3)::after { content: ""; display: block; width: 64px; height: 9px; margin-top: 6px; background: var(--z-volt); clip-path: polygon(0 55%, 34% 0, 40% 45%, 70% 5%, 74% 50%, 100% 30%, 72% 100%, 66% 55%, 38% 100%, 33% 50%); }
-body .zt-scan-root .zt-hero:after { display: none; }
-body .zt-scan-root .zt-hero p { color: #dbe2f1; }
-body .zt-scan-root :is(.zt-panel, .zt-translate-panel) { background: var(--z-card); border: 2px solid var(--z-line); border-radius: 10px; box-shadow: none; }
-body .zt-scan-root .zt-step { background: #ffb81c; color: #172033; border: 2px solid #172033; border-radius: 6px; }
-body .zt-scan-root :is(.zt-viewer, .zt-extracted, .zt-translated) { background: var(--z-paper); color: var(--z-ink); border: 2px solid var(--z-soft); }
-body .zt-scan-root :is(.zt-scan-upload, .zt-translate) { background: var(--z-gold); color: #172033; border: 2px solid #172033; border-radius: 8px; box-shadow: 0 3px 0 #172033; font-weight: 700; transition: transform .08s, box-shadow .08s; }
-body .zt-scan-root :is(.zt-scan-upload, .zt-translate):hover { background: #ffc94d; color: #172033; }
-body .zt-scan-root :is(.zt-scan-upload, .zt-translate):active { transform: translateY(3px); box-shadow: 0 0 0 #172033; }
-body .zt-scan-root :is(.zt-scan-upload, .zt-translate):disabled { opacity: .55; }
-body .zt-scan-root .zt-language { border: 2px solid var(--z-line); }
-body .zt-scan-root .zt-record { border: 2px solid #fff; background: transparent; }
-body .zt-scan-root :not(i):not(code):not(pre):not(svg) { font-family: "Zero Cairo", "Segoe UI", Tahoma, sans-serif; }
-body .zt-scan-root .zt-hero h3 i { display: none; }
-
-/* Brand signature: ZeroZoom by HazemSharaf. */
-body .zt-scan-root .zt-hero::before { content: ""; content: "" / "ZeroZoom by HazemSharaf"; display: block; width: 275px; max-width: 100%; height: 39px; background: url("/assets/zero_touch/images/brand-light.png?v=3") left center / contain no-repeat; margin-bottom: 10px; }
+body .zt-scan-root, body .zt-scan-root :not(i):not(code):not(pre):not(svg) { font-family: "Zero Cairo", "Segoe UI", Tahoma, sans-serif; letter-spacing: 0; }
+body .zt-scan-root { --z-card: var(--card-bg); --z-line: var(--border-color); --z-ink: var(--text-color); --z-muted: var(--text-muted); --z-soft: var(--fg-hover-color); --z-link: #0b6f99; }
+[data-theme="dark"] body .zt-scan-root { --z-link: #5cc8ee; }
+body .zt-scan-root { --zt-ink: var(--z-ink); --zt-muted: var(--z-muted); color: var(--z-ink); }
+body .zt-scan-root :is(.zt-hero, .zt-panel, .zt-translate-panel) { background: var(--z-card); color: var(--z-ink); border: 1px solid var(--z-line); border-radius: 10px; box-shadow: none; }
+body .zt-scan-root .zt-hero { border-top: 3px solid #ffb81c; padding: 20px 24px; }
+body .zt-scan-root .zt-hero:after, body .zt-scan-root .zt-hero h3 i { display: none; }
+body .zt-scan-root .zt-hero h3, body .zt-scan-root .zt-panel-title { color: var(--z-ink); }
+body .zt-scan-root .zt-hero p, body .zt-scan-root .zt-record-link { color: var(--z-muted); }
+body .zt-scan-root :is(.zt-mode, .zt-audio-language, .zt-scan-file, .zt-language) { background: var(--z-card); color: var(--z-ink); border: 1px solid var(--z-line); }
+body .zt-scan-root .zt-step { background: rgba(255,184,28,.2); color: var(--z-ink); }
+body .zt-scan-root :is(.zt-viewer, .zt-extracted, .zt-translated) { background: var(--z-soft); color: var(--z-ink); border: 1px solid var(--z-line); }
+body .zt-scan-root .zt-scan-error { color: #d64545; }
+body .zt-scan-root :is(.zt-scan-upload, .zt-translate) { background: #ffb81c; color: #172033; border: 1px solid #e9a400; border-radius: 8px; box-shadow: none; font-weight: 700; }
+body .zt-scan-root :is(.zt-scan-upload, .zt-translate):hover { background: #ffc543; color: #172033; }
+body .zt-scan-root :is(.zt-record, .zt-copy, .zt-copy-translation) { background: var(--z-card); color: var(--z-ink); border: 1px solid var(--z-line); border-radius: 8px; box-shadow: none; font-weight: 600; }
+body .zt-scan-root :is(.zt-record, .zt-copy, .zt-copy-translation):hover { background: var(--z-soft); color: var(--z-ink); }
+body .zt-scan-root .zt-hero::before { content: ""; content: "" / "ZeroZoom by HazemSharaf"; display: block; width: 240px; max-width: 100%; height: 34px; background: url("/assets/zero_touch/images/brand-dark.png?v=3") left center / contain no-repeat; margin-bottom: 10px; }
+[data-theme="dark"] body .zt-scan-root .zt-hero::before { background-image: url("/assets/zero_touch/images/brand-light.png?v=3"); }
