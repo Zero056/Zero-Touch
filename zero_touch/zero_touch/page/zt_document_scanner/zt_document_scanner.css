@@ -16,5 +16,5 @@ body .zt-scan-root :is(.zt-scan-upload, .zt-translate) { background: #ffb81c; co
 body .zt-scan-root :is(.zt-scan-upload, .zt-translate):hover { background: #ffc543; color: #172033; }
 body .zt-scan-root :is(.zt-record, .zt-copy, .zt-copy-translation) { background: var(--z-card); color: var(--z-ink); border: 1px solid var(--z-line); border-radius: 8px; box-shadow: none; font-weight: 600; }
 body .zt-scan-root :is(.zt-record, .zt-copy, .zt-copy-translation):hover { background: var(--z-soft); color: var(--z-ink); }
-body .zt-scan-root .zt-hero::before { content: ""; content: "" / "ZeroZoom by HazemSharaf"; display: block; width: 240px; max-width: 100%; height: 34px; background: url("/assets/zero_touch/images/brand-dark.png?v=3") left center / contain no-repeat; margin-bottom: 10px; }
-[data-theme="dark"] body .zt-scan-root .zt-hero::before { background-image: url("/assets/zero_touch/images/brand-light.png?v=3"); }
+body .zt-scan-root .zt-hero::before { content: ""; content: "" / "ZeroZoom"; display: block; width: 155px; max-width: 100%; height: 34px; background: url("/assets/zero_touch/images/brand-dark.png?v=4") left center / contain no-repeat; margin-bottom: 10px; }
+[data-theme="dark"] body .zt-scan-root .zt-hero::before { background-image: url("/assets/zero_touch/images/brand-light.png?v=4"); }

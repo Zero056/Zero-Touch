@@ -9,5 +9,5 @@ body .zt-summary .zt-card-label { color: var(--z-muted); }
 body .zt-table .table { background: var(--z-card); color: var(--z-ink); }
 body .zt-table .table th { background: var(--z-soft); }
 body .zt-table .zt-open { color: var(--z-link); font-weight: 700; }
-body .zt-table::after { content: ""; content: "" / "ZeroZoom by HazemSharaf"; display: block; width: 212px; max-width: 100%; height: 30px; background: url("/assets/zero_touch/images/brand-dark.png?v=3") left center / contain no-repeat; margin: 28px auto 4px; }
-[data-theme="dark"] body .zt-table::after { background-image: url("/assets/zero_touch/images/brand-light.png?v=3"); }
+body .zt-table::after { content: ""; content: "" / "ZeroZoom"; display: block; width: 137px; max-width: 100%; height: 30px; background: url("/assets/zero_touch/images/brand-dark.png?v=4") left center / contain no-repeat; margin: 28px auto 4px; }
+[data-theme="dark"] body .zt-table::after { background-image: url("/assets/zero_touch/images/brand-light.png?v=4"); }
