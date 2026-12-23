@@ -278,3 +278,8 @@ scheduler_events = {
 		"*/5 * * * *": ["zero_touch.pipeline.jobs.scheduled_maintenance"],
 	},
 }
+
+# Logo chosen in Zero Touch Settings.
+doc_events = {"Zero Touch Settings": {"validate": "zero_touch.brand.check_logo_files"}}
+app_include_css = ["/api/method/zero_touch.brand.css"]
+app_include_js = ["/assets/zero_touch/js/logo_home.js?v=1"]

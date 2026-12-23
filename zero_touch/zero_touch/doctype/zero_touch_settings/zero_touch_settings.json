@@ -19,7 +19,11 @@
   "ai_ocr_url",
   "ai_ocr_model",
   "section_retention",
-  "retention_days_originals"
+  "retention_days_originals",
+  "logo_section",
+  "brand_logo_light",
+  "brand_logo_dark",
+  "brand_logo_hidden"
  ],
  "fields": [
   {
@@ -126,11 +130,34 @@
    "fieldname": "retention_days_originals",
    "fieldtype": "Int",
    "label": "Keep Original Files (days, 0 = keep)"
+  },
+  {
+   "fieldname": "logo_section",
+   "fieldtype": "Section Break",
+   "label": "Logo",
+   "description": "Upload your own logo, or hide it. Upload files as public (untick Private)."
+  },
+  {
+   "fieldname": "brand_logo_light",
+   "fieldtype": "Attach Image",
+   "label": "Logo for light backgrounds"
+  },
+  {
+   "fieldname": "brand_logo_dark",
+   "fieldtype": "Attach Image",
+   "label": "Logo for dark backgrounds",
+   "description": "Leave one empty to use the other in both places."
+  },
+  {
+   "fieldname": "brand_logo_hidden",
+   "fieldtype": "Check",
+   "label": "Hide the logo",
+   "default": "0"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-11-03 10:00:00.000000",
+ "modified": "2026-12-10 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Zero Touch",
  "name": "Zero Touch Settings",
